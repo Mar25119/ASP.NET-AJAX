@@ -1,0 +1,20 @@
+﻿@model RequestApp.Models.RequestModel
+
+@{
+    ViewData["Title"] = "Заявка принята";
+}
+
+<div style="text-align: center; margin-top: 40px; font-family: Arial;">
+    <h2 style="color: green;"> Заявка успешно отправлена!</h2>
+    <p>Спасибо, <strong>@Model.Name</strong>. Вот данные вашей анкеты:</p>
+
+    <div style="border: 2px solid #3498db; padding: 25px; max-width: 450px; margin: 20px auto; text-align: left; border-radius: 10px; background-color: #f0f8ff;">
+        <p><strong>Имя:</strong> @Model.Name</p>
+        <p><strong>Возраст:</strong> @Model.Age</p>
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>Телефон:</strong> @(string.IsNullOrEmpty(Model.Phone) ? "Не указан" : Model.Phone)</p>
+        <p><strong>Комментарий:</strong> @(string.IsNullOrEmpty(Model.Comment) ? "Нет" : Model.Comment)</p>
+    </div>
+
+    <a href="/Request/Create" class="btn btn-secondary">Вернуться и подать еще одну</a>
+</div>

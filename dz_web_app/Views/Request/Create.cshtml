@@ -1,0 +1,40 @@
+﻿@model RequestApp.Models.RequestModel
+
+@{
+    ViewData["Title"] = "Подать заявку";
+}
+
+<h2 style="text-align: center; margin-top: 30px;">Форма заявки</h2>
+
+<form asp-action="Create" method="post" style="max-width: 400px; margin: 0 auto; font-family: Arial;">
+
+    <div style="margin-bottom: 15px;">
+        <label>Имя:</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" style="color: red; font-size: 12px;"></span>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label>Возраст:</label>
+        <input asp-for="Age" type="number" class="form-control" />
+        <span asp-validation-for="Age" style="color: red; font-size: 12px;"></span>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label>Email:</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" style="color: red; font-size: 12px;"></span>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label>Телефон:</label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <label>Комментарий:</label>
+        <textarea asp-for="Comment" class="form-control" rows="3"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить заявку</button>
+</form>
